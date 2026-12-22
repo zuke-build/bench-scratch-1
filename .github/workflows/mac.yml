@@ -1,0 +1,7 @@
+name: mac
+on: push
+jobs:
+  intel:
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
+    runs-on: macos-15-intel
+    steps: [{ run: "uname -m && node --version" }]
