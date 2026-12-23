@@ -256,6 +256,18 @@ jobs:
                     npm run build --workspace "$name"
                   done < "$RUNNER_TEMP/build-order.txt"
 
+            - name: DEBUG tp
+              working-directory: html-eslint
+              run: |
+                  cat tsconfig.base.json
+                  node -p "require.resolve('@html-eslint/template-parser', {paths:[process.cwd()+'/packages/eslint-plugin']})"
+                  ls -la packages/eslint-plugin/node_modules/@html-eslint/ 2>&1
+                  cat packages/template-parser/package.json | head -30
+                  ls -R packages/template-parser/types | head -30
+                  cat packages/template-parser/types/exports.d.ts 2>&1
+                  cat packages/template-parser/tsconfig.build.json 2>&1
+                  ls packages/template-parser/src 2>&1 | head; ls packages/template-parser
+
             - name: Run TSC
               working-directory: html-eslint
               run: npm run ts --workspace @html-eslint/eslint-plugin
