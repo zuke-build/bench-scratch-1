@@ -144,6 +144,48 @@ jobs:
               working-directory: eslint-js
               run: npm run build:types --workspace eslint-visitor-keys
 
+    html_eslint:
+        name: Types (@html-eslint/eslint-plugin)
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout eslint
+              uses: actions/checkout@v6
+              with:
+                  path: eslint
+
+            - name: Checkout @html-eslint/eslint-plugin
+              uses: actions/checkout@v6
+              with:
+                  repository: yeonjuan/html-eslint
+                  path: html-eslint
+
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: "lts/*"
+
+            - name: Install Packages (eslint)
+              working-directory: eslint
+              run: npm install
+
+            - name: Install Packages (@html-eslint/eslint-plugin)
+              working-directory: html-eslint
+              run: |
+                  npm install --legacy-peer-deps
+                  npm install --no-save --legacy-peer-deps "$GITHUB_WORKSPACE/eslint"
+
+            - name: Build workspace packages
+              working-directory: html-eslint
+              run: |
+                  npm run build \
+                    -w @html-eslint/core \
+                    -w @html-eslint/template-syntax-parser \
+                    -w @html-eslint/template-parser \
+                    -w @html-eslint/parser
+
+            - name: Run TSC
+              working-directory: html-eslint/packages/eslint-plugin
+              run: npm run ts
+
     eslint_json:
         name: Types (@eslint/json)
         runs-on: ubuntu-24.04
