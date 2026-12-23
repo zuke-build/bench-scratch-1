@@ -207,6 +207,16 @@ jobs:
                   npm install --legacy-peer-deps
                   npm install --no-save --legacy-peer-deps ../eslint
 
+            - name: DEBUG layout
+              working-directory: html-eslint
+              run: |
+                  node -p "JSON.stringify(require('./package.json').scripts, null, 1)"
+                  node -p "JSON.stringify(require('./package.json').workspaces)"
+                  ls
+                  ls packages
+                  find . -name 'tsconfig*.json' -not -path '*/node_modules/*'
+                  for f in $(find . -name package.json -not -path '*/node_modules/*' -not -path './package.json'); do echo "== $f"; node -p "JSON.stringify(require('$PWD/$f').scripts, null, 1)" 2>/dev/null; done
+
             - name: Run TSC
               working-directory: html-eslint
               run: npm run ts
