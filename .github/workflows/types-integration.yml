@@ -252,23 +252,10 @@ jobs:
                     fs.writeFileSync(process.env.RUNNER_TEMP + '/build-order.txt', order.join('\n'));
                     console.log(order.join('\n'));
                   "
-                  while read -r name; do
+                  mapfile -t build_order < "$RUNNER_TEMP/build-order.txt"
+                  for name in "${build_order[@]}"; do
                     npm run build --workspace "$name"
-                  done < "$RUNNER_TEMP/build-order.txt"
-
-            - name: DEBUG tp
-              working-directory: html-eslint
-              run: |
-                  cat packages/template-parser/package.json || true
-                  ls -R packages/template-parser/types || true
-                  cat packages/template-parser/types/exports.d.ts || true
-                  cat packages/template-parser/tsconfig.build.json || true
-                  ls packages/template-parser || true
-                  ls packages/template-parser/lib || true
-                  git -C packages/template-parser ls-files | head -50 || true
-                  cat packages/template-parser/types/index.d.ts || true
-                  git ls-files | grep -i exports || true
-                  git ls-files | grep 'template-parser' | head -40 || true
+                  done
 
             - name: Run TSC
               working-directory: html-eslint
