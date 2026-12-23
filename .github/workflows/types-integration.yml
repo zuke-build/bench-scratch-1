@@ -259,14 +259,16 @@ jobs:
             - name: DEBUG tp
               working-directory: html-eslint
               run: |
-                  cat tsconfig.base.json
-                  node -p "require.resolve('@html-eslint/template-parser', {paths:[process.cwd()+'/packages/eslint-plugin']})"
-                  ls -la packages/eslint-plugin/node_modules/@html-eslint/ 2>&1
-                  cat packages/template-parser/package.json | head -30
-                  ls -R packages/template-parser/types | head -30
-                  cat packages/template-parser/types/exports.d.ts 2>&1
-                  cat packages/template-parser/tsconfig.build.json 2>&1
-                  ls packages/template-parser/src 2>&1 | head; ls packages/template-parser
+                  cat packages/template-parser/package.json || true
+                  ls -R packages/template-parser/types || true
+                  cat packages/template-parser/types/exports.d.ts || true
+                  cat packages/template-parser/tsconfig.build.json || true
+                  ls packages/template-parser || true
+                  ls packages/template-parser/lib || true
+                  git -C packages/template-parser ls-files | head -50 || true
+                  cat packages/template-parser/types/index.d.ts || true
+                  git ls-files | grep -i exports || true
+                  git ls-files | grep 'template-parser' | head -40 || true
 
             - name: Run TSC
               working-directory: html-eslint
