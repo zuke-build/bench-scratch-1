@@ -177,7 +177,6 @@ jobs:
               working-directory: html-eslint
               run: |
                   npm run build \
-                    -w @html-eslint/types \
                     -w @html-eslint/core \
                     -w @html-eslint/template-syntax-parser \
                     -w @html-eslint/template-parser \
