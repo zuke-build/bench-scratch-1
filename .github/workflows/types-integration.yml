@@ -182,10 +182,6 @@ jobs:
                     -w @html-eslint/template-parser \
                     -w @html-eslint/parser
 
-            - name: Show ESLint resolved by @html-eslint/eslint-plugin
-              working-directory: html-eslint/packages/eslint-plugin
-              run: npm ls eslint
-
             - name: Run TSC
               working-directory: html-eslint/packages/eslint-plugin
               run: npm run ts
