@@ -169,11 +169,17 @@ jobs:
 
             - name: Install Packages (@html-eslint/eslint-plugin)
               working-directory: html-eslint
-              run: npm install --legacy-peer-deps
+              run: |
+                  npm install --legacy-peer-deps
+                  npm install --no-save --legacy-peer-deps "$GITHUB_WORKSPACE/eslint"
 
-            - name: Link eslint into @html-eslint/eslint-plugin
+            - name: Build workspace packages
+              working-directory: html-eslint
+              run: npm run build --workspaces --if-present
+
+            - name: Show ESLint resolved by @html-eslint/eslint-plugin
               working-directory: html-eslint/packages/eslint-plugin
-              run: npm install --no-save --legacy-peer-deps "$GITHUB_WORKSPACE/eslint"
+              run: npm ls eslint
 
             - name: Run TSC
               working-directory: html-eslint/packages/eslint-plugin
