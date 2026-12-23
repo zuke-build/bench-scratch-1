@@ -175,7 +175,13 @@ jobs:
 
             - name: Build workspace packages
               working-directory: html-eslint
-              run: npm run build --workspaces --if-present
+              run: |
+                  npm run build \
+                    -w @html-eslint/types \
+                    -w @html-eslint/core \
+                    -w @html-eslint/template-syntax-parser \
+                    -w @html-eslint/template-parser \
+                    -w @html-eslint/parser
 
             - name: Show ESLint resolved by @html-eslint/eslint-plugin
               working-directory: html-eslint/packages/eslint-plugin
